@@ -1,0 +1,12 @@
+<wsdl:definitions targetNamespace="http://xmlns.oracle.com/pcbpel/adapter/db/DBPollingApp/DBPollingProject/PollOrders_proxy_FINAL" name="PollOrders_proxy_FINAL-concrete" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+    <wsdl:import location="PollOrders_proxy_FINAL.wsdl" namespace="http://xmlns.oracle.com/pcbpel/adapter/db/DBPollingApp/DBPollingProject/PollOrders_proxy_FINAL"/>
+    <wsdl:binding name="PollOrders_proxy_FINAL_ptt-binding" type="pol:PollOrders_proxy_FINAL_ptt" xmlns:pol="http://xmlns.oracle.com/pcbpel/adapter/db/DBPollingApp/DBPollingProject/PollOrders_proxy_FINAL">
+        <soap:binding style="document" transport="http://www.bea.com/wli/sb/transports/jca"/>
+        <wsdl:operation name="receive">
+            <soap:operation soapAction="receive"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+        </wsdl:operation>
+    </wsdl:binding>
+</wsdl:definitions>

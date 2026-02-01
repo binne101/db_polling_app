@@ -1,0 +1,32 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+   <entry key="ORDERS_TO_POLL.STATUS:db_column_not_null">false</entry>
+   <entry key="ORDERS_TO_POLL.ID:db_column_scale">0</entry>
+   <entry key="ORDERS_TO_POLL.ID:db_column_not_null">true</entry>
+   <entry key="ORDERS_TO_POLL.CUSTOMER_NAME:db_column_size">100</entry>
+   <entry key="ORDERS_TO_POLL.STATUS:db_column_type">VARCHAR2</entry>
+   <entry key="ORDERS_TO_POLL.ID:db_column_type">NUMBER</entry>
+   <entry key="ORDERS_TO_POLL.ORDER_NUMBER:db_column_not_null">false</entry>
+   <entry key="ORDERS_TO_POLL.ORDER_NUMBER:db_column_type">VARCHAR2</entry>
+   <entry key="ORDERS_TO_POLL.CUSTOMER_NAME:db_column_not_null">false</entry>
+   <entry key="ORDERS_TO_POLL.ID:db_column_precision">38</entry>
+   <entry key="ORDERS_TO_POLL.CREATED_DATE:db_column_type">DATE</entry>
+   <entry key="ORDERS_TO_POLL.AMOUNT:db_column_scale">2</entry>
+   <entry key="ORDERS_TO_POLL.AMOUNT:db_column_precision">10</entry>
+   <entry key="ORDERS_TO_POLL.AMOUNT:db_column_type">NUMBER</entry>
+   <entry key="return_single_result_set">false</entry>
+   <entry key="ORDERS_TO_POLL.STATUS:db_column_size">20</entry>
+   <entry key="ORDERS_TO_POLL.ORDER_NUMBER:db_column_size">50</entry>
+   <entry key="ORDERS_TO_POLL:db_column_5">CREATED_DATE</entry>
+   <entry key="ORDERS_TO_POLL:db_column_4">STATUS</entry>
+   <entry key="ORDERS_TO_POLL:db_column_3">AMOUNT</entry>
+   <entry key="ORDERS_TO_POLL:db_table_type">TABLE</entry>
+   <entry key="ORDERS_TO_POLL:db_column_2">CUSTOMER_NAME</entry>
+   <entry key="ORDERS_TO_POLL:db_column_1">ORDER_NUMBER</entry>
+   <entry key="ORDERS_TO_POLL:db_column_0">ID</entry>
+   <entry key="ORDERS_TO_POLL.CUSTOMER_NAME:db_column_type">VARCHAR2</entry>
+   <entry key="root_descriptor_alias">ORDERS_TO_POLL</entry>
+   <entry key="ORDERS_TO_POLL.CREATED_DATE:db_column_not_null">false</entry>
+   <entry key="ORDERS_TO_POLL.AMOUNT:db_column_not_null">false</entry>
+</properties>

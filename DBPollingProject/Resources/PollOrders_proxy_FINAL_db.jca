@@ -1,0 +1,27 @@
+<adapter-config name="PollOrders_proxy_FINAL" adapter="db" wsdlLocation="PollOrders_proxy_FINAL.wsdl" xmlns="http://platform.integration.oracle/blocks/adapter/fw/metadata">
+  
+  <!-- <connection-factory UIConnectionName="osbDemoConn" location="eis/DB/Polling"/> -->
+
+  <connection-factory UIConnectionName="eis/DB/Polling"
+                      location="eis/DB/Polling"
+                      UIJndiLoc="eis/DB/Polling"
+                      managedConnectionFactoryLocation="jdbc/osbDemoDS"/>
+
+  <endpoint-activation portType="PollOrders_proxy_FINAL_ptt" operation="receive">
+    <activation-spec className="oracle.tip.adapter.db.DBActivationSpec">
+      <property name="DescriptorName" value="PollOrders_proxy_FINAL.OrdersToPoll"/>
+      <property name="QueryName" value="PollOrders_proxy_FINALSelect"/>
+      <property name="MappingsMetaDataURL" value="PollOrders_proxy_FINAL-or-mappings.xml"/>
+      <property name="PollingStrategy" value="LogicalDeletePollingStrategy"/>
+      <property name="MarkReadColumn" value="STATUS"/>
+      <property name="MarkReadValue" value="PROCESSED"/>
+      <property name="MarkUnreadValue" value="NEW"/>
+      <property name="PollingInterval" value="5"/>
+      <property name="MaxRaiseSize" value="1"/>
+      <property name="MaxTransactionSize" value="10"/>
+      <property name="NumberOfThreads" value="1"/>
+      <property name="ReturnSingleResultSet" value="false"/>
+    </activation-spec>
+  </endpoint-activation>
+
+</adapter-config>

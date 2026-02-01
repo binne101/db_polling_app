@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config" xmlns:con1="http://www.bea.com/wli/sb/stages/logging/config" xmlns:con2="http://www.bea.com/wli/sb/stages/config" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+    <con:coreEntry>
+        <con:binding type="Any XML"/>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router>
+        <con:pipeline type="request" name="request-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7f6d">
+            <con:stage id="_StageId-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7f6b" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con3:assign varName="tst_body">
+                        <con2:id>_ActionId-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7f01</con2:id>
+                        <con3:expr>
+                            <con2:xqueryText>($body//*[local-name() = 'id'])[1]</con2:xqueryText>
+                        </con3:expr>
+                    </con3:assign>
+                    <con1:report>
+                        <con2:id>_ActionId-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7e66</con2:id>
+                        <con1:expr>
+                            <con2:xqueryText>$tst_body</con2:xqueryText>
+                        </con1:expr>
+                        <con1:labels>
+                            <con1:key>asdf</con1:key>
+                            <con1:varName>tst_body</con1:varName>
+                            <con1:value>
+                                <con2:xpathText>.</con2:xpathText>
+                            </con1:value>
+                        </con1:labels>
+                    </con1:report>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7f6c">
+            <con:stage id="_StageId-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7f6a" name="Stage1">
+                <con:context/>
+                <con:actions/>
+            </con:stage>
+        </con:pipeline>
+        <con:flow>
+            <con:pipeline-node name="Pipeline Pair Node1">
+                <con:request>request-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7f6d</con:request>
+                <con:response>response-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7f6c</con:response>
+            </con:pipeline-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

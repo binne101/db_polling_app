@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:pipelineEntry xmlns:con="http://www.bea.com/wli/sb/pipeline/config" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:con1="http://www.bea.com/wli/sb/stages/logging/config" xmlns:con2="http://www.bea.com/wli/sb/stages/config" xmlns:con3="http://www.bea.com/wli/sb/stages/transform/config">
+    <con:coreEntry>
+        <con:binding type="Any SOAP" isSoap12="false" xsi:type="con:AnySoapBindingType"/>
+        <con:xqConfiguration>
+            <con:snippetVersion>1.0</con:snippetVersion>
+        </con:xqConfiguration>
+    </con:coreEntry>
+    <con:router>
+        <con:pipeline type="request" name="request-N3f57fdfd.67eb933e.0.19bd65bdf88.N8000">
+            <con:stage id="_StageId-N3f57fdfd.67eb933e.0.19bd65bdf88.N7ffe" name="Stage1">
+                <con:context/>
+                <con:actions>
+                    <con3:assign varName="tst_assign_var">
+                        <con2:id>_ActionId-N3f57fdfd.56762276.0.19bea88599f.N7ffe</con2:id>
+                        <con2:disabled>true</con2:disabled>
+                        <con3:expr>
+                            <con2:xqueryText>($body//*[local-name() = 'id'])[1]</con2:xqueryText>
+                        </con3:expr>
+                    </con3:assign>
+                    <con1:report>
+                        <con2:id>_ActionId-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7c5f</con2:id>
+                        <con2:disabled>true</con2:disabled>
+                        <con1:expr>
+                            <con2:xqueryText>$tst_assign_var</con2:xqueryText>
+                        </con1:expr>
+                        <con1:labels>
+                            <con1:key>tst_assign_id</con1:key>
+                            <con1:varName>tst_assign_var</con1:varName>
+                            <con1:value>
+                                <con2:xpathText>.</con2:xpathText>
+                            </con1:value>
+                        </con1:labels>
+                    </con1:report>
+                    <con1:report>
+                        <con2:id>_ActionId-N3f57fdfd.67eb933e.0.19bd65bdf88.N7ffa</con2:id>
+                        <con2:disabled>true</con2:disabled>
+                        <con1:expr>
+                            <con2:xqueryText>$body</con2:xqueryText>
+                        </con1:expr>
+                        <con1:labels>
+                            <con1:key>echo_input</con1:key>
+                            <con1:varName>body</con1:varName>
+                            <con1:value>
+                                <con2:xpathText>.</con2:xpathText>
+                            </con1:value>
+                        </con1:labels>
+                    </con1:report>
+                    <con3:wsCallout>
+                        <con2:id>_ActionId-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7c99</con2:id>
+                        <con3:service ref="DBPollingProject/BusinessService" xsi:type="ref:BusinessServiceRef" xmlns:ref="http://www.bea.com/wli/sb/reference"/>
+                        <con3:operation>CelsiusToFahrenheit</con3:operation>
+                        <con3:request>
+                            <con3:payload wrapped="false">body</con3:payload>
+                        </con3:request>
+                        <con3:response>
+                            <con3:payload wrapped="false">body</con3:payload>
+                        </con3:response>
+                        <con3:requestTransform>
+                            <con1:report>
+                                <con2:id>_ActionId-N3f57fdfd.38aa5ed3.0.19bfafc6c99.N7c93</con2:id>
+                                <con1:expr>
+                                    <con2:xqueryText>$body</con2:xqueryText>
+                                </con1:expr>
+                                <con1:labels>
+                                    <con1:key>callout</con1:key>
+                                    <con1:varName>body</con1:varName>
+                                    <con1:value>
+                                        <con2:xpathText>.</con2:xpathText>
+                                    </con1:value>
+                                </con1:labels>
+                            </con1:report>
+                        </con3:requestTransform>
+                        <con3:responseTransform/>
+                    </con3:wsCallout>
+                </con:actions>
+            </con:stage>
+        </con:pipeline>
+        <con:pipeline type="response" name="response-N3f57fdfd.67eb933e.0.19bd65bdf88.N7fff">
+            <con:stage id="_StageId-N3f57fdfd.67eb933e.0.19bd65bdf88.N7ffd" name="Stage1">
+                <con:context/>
+                <con:actions/>
+            </con:stage>
+        </con:pipeline>
+        <con:flow>
+            <con:pipeline-node name="Pipeline Pair Node1">
+                <con:request>request-N3f57fdfd.67eb933e.0.19bd65bdf88.N8000</con:request>
+                <con:response>response-N3f57fdfd.67eb933e.0.19bd65bdf88.N7fff</con:response>
+            </con:pipeline-node>
+        </con:flow>
+    </con:router>
+</con:pipelineEntry>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns:composite xmlns:ns="http://xmlns.oracle.com/sca/1.0">
+    <ns:reference>
+        <ns:interface src="ProxyService:DBPollingProject/echoProxyService"/>
+    </ns:reference>
+    <ns:reference>
+        <ns:interface src="BusinessService:DBPollingProject/BusinessService"/>
+    </ns:reference>
+    <ns:reference>
+        <ns:interface src="BusinessService:DBPollingProject/WriteOrderFile_bs"/>
+    </ns:reference>
+</ns:composite>
